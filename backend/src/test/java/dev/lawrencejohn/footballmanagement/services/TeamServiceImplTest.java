@@ -80,4 +80,15 @@ class TeamServiceImplTest {
         assertEquals(0, teamRepository.count());
     }
 
+    @Test
+    public void testThatCreateTeamWithBlankNameThrowsException() {
+        assertEquals(0, teamRepository.count());
+
+        CreateTeamRequest request = new CreateTeamRequest();
+        request.setName("   ");
+        request.setDescription("A local football team");
+
+        assertThrows(InvalidTeamDataException.class, ()-> teamService.createTeam(request));
+        assertEquals(0, teamRepository.count());
+    }
 }
