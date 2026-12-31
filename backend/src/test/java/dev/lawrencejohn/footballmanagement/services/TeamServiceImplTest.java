@@ -119,4 +119,15 @@ class TeamServiceImplTest {
     public void testThatGetTeamByIdWithNullIdThrowsException() {
         assertThrows(InvalidTeamDataException.class, () -> teamService.getTeamById(null));
     }
+
+    @Test
+    public void testThatGetTeamByIdWithEmptyIdThrowsException() {
+        assertThrows(InvalidTeamDataException.class, () -> teamService.getTeamById(""));
+    }
+
+    @Test
+    public void testThatGetTeamByIdWithBlankIdThrowsException() {
+        assertThrows(InvalidTeamDataException.class, () -> teamService.getTeamById("   "));
+
+    }
 }
