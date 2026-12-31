@@ -3,6 +3,7 @@ package dev.lawrencejohn.footballmanagement.services;
 import dev.lawrencejohn.footballmanagement.data.repositories.TeamRepository;
 import dev.lawrencejohn.footballmanagement.dtos.requests.CreateTeamRequest;
 import dev.lawrencejohn.footballmanagement.dtos.responses.TeamResponse;
+import dev.lawrencejohn.footballmanagement.exceptions.TeamAlreadyExistsException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,5 +42,16 @@ class TeamServiceImplTest {
         assertEquals(1, teamRepository.count());
     }
 
+    @Test
+    public void testThatCreateTeamWithExistingNameThrowsException() {
+        assertEquals(0, teamRepository.count());
 
+        CreateTeamRequest request = new CreateTeamRequest();
+        request.setName("Lagos United");
+        request.setDescription("A local football team");
+        teamService.createTeam(request);
+
+        assertThrows(TeamAlreadyExistsException.class, ()-> teamService.createTeam(request));
+        assertEquals(1, teamRepository.count());
+    }
 }
