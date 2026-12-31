@@ -39,4 +39,9 @@ public class TeamServiceImpl implements TeamService {
         response.setDescription(savedTeam.getDescription());
         return response;
     }
+
+    @Override
+    public TeamResponse getTeamById(String id) {
+        return null;
+    }
 }
