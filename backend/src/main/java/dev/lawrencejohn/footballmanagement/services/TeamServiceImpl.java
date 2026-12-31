@@ -51,10 +51,6 @@ public class TeamServiceImpl implements TeamService {
 
         Team team = optionalTeam.get();
 
-        TeamResponse response = new TeamResponse();
-        response.setId(team.getId());
-        response.setName(team.getName());
-        response.setDescription(team.getDescription());
-        return response;
+        return toResponse(team);
     }
 }

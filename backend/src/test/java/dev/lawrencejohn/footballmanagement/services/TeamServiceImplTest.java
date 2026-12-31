@@ -91,4 +91,21 @@ class TeamServiceImplTest {
         assertThrows(InvalidTeamDataException.class, ()-> teamService.createTeam(request));
         assertEquals(0, teamRepository.count());
     }
+
+    @Test
+    public void testThatGetTeamByIdReturnsTeam() {
+        assertEquals(0, teamRepository.count());
+
+        CreateTeamRequest request = new CreateTeamRequest();
+        request.setName("Lagos United");
+        request.setDescription("A local football team");
+
+        TeamResponse savedTeam = teamService.createTeam(request);
+        TeamResponse foundTeam = teamService.getTeamById(savedTeam.getId());
+
+        assertNotNull(foundTeam);
+        assertEquals(savedTeam.getId(), foundTeam.getId());
+        assertEquals(savedTeam.getName(), foundTeam.getName());
+        assertEquals(savedTeam.getDescription(), foundTeam.getDescription());
+    }
 }
