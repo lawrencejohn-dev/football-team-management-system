@@ -108,11 +108,14 @@ class TeamServiceImplTest {
         assertEquals(savedTeam.getId(), foundTeam.getId());
         assertEquals(savedTeam.getName(), foundTeam.getName());
         assertEquals(savedTeam.getDescription(), foundTeam.getDescription());
+        assertEquals(1, teamRepository.count());
+
     }
 
     @Test
     public void testThatGetTeamByIdWithUnknownIdThrowsException() {
         assertThrows(TeamNotFoundException.class, () -> teamService.getTeamById("unknown-team-id"));
+        assertEquals(0, teamRepository.count());
     }
 
     @Test
@@ -128,6 +131,24 @@ class TeamServiceImplTest {
     @Test
     public void testThatGetTeamByIdWithBlankIdThrowsException() {
         assertThrows(InvalidTeamDataException.class, () -> teamService.getTeamById("   "));
+    }
 
+    @Test
+    public void testThatGetTeamByIdReturnsCorrectTeam() {
+
+        CreateTeamRequest firstRequest = new CreateTeamRequest();
+        firstRequest.setName("Lagos United");
+
+        CreateTeamRequest secondRequest = new CreateTeamRequest();
+        secondRequest.setName("Abuja City");
+
+        TeamResponse firstTeam = teamService.createTeam(firstRequest);
+        TeamResponse secondTeam = teamService.createTeam(secondRequest);
+
+        TeamResponse foundTeam = teamService.getTeamById(secondTeam.getId());
+
+        assertEquals(secondTeam.getId(), foundTeam.getId());
+        assertEquals("Abuja City", foundTeam.getName());
+        assertNotEquals(firstTeam.getId(), foundTeam.getId());
     }
 }
