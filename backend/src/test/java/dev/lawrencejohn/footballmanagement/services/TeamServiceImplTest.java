@@ -133,6 +133,7 @@ class TeamServiceImplTest {
     @Test
     public void testThatGetTeamByIdWithBlankIdThrowsException() {
         assertThrows(InvalidTeamDataException.class, () -> teamService.getTeamById("   "));
+        assertEquals(0, teamRepository.count());
     }
 
     @Test
