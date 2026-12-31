@@ -10,6 +10,8 @@ import dev.lawrencejohn.footballmanagement.exceptions.TeamNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static dev.lawrencejohn.footballmanagement.utils.TeamMapper.toResponse;
@@ -56,5 +58,19 @@ public class TeamServiceImpl implements TeamService {
         Team team = optionalTeam.get();
 
         return toResponse(team);
+    }
+
+    @Override
+    public List<TeamResponse> getAllTeams() {
+        List<Team> teams = teamRepository.findAll();
+
+        List<TeamResponse> teamResponses = new ArrayList<>();
+
+        for(Team team : teams) {
+            TeamResponse response = toResponse(team);
+            teamResponses.add(response);
+        }
+
+        return teamResponses;
     }
 }

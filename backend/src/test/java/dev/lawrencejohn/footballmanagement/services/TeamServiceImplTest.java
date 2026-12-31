@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
@@ -138,6 +140,7 @@ class TeamServiceImplTest {
 
     @Test
     public void testThatGetTeamByIdReturnsCorrectTeam() {
+        assertEquals(0, teamRepository.count());
 
         CreateTeamRequest firstRequest = new CreateTeamRequest();
         firstRequest.setName("Lagos United");
@@ -154,5 +157,24 @@ class TeamServiceImplTest {
         assertEquals("Abuja City", foundTeam.getName());
         assertNotEquals(firstTeam.getId(), foundTeam.getId());
         assertEquals(2, teamRepository.count());
+    }
+
+    @Test
+    public void testThatGetAllTeamsReturnsTeams() {
+        assertEquals(0, teamRepository.count());
+
+        CreateTeamRequest firstRequest = new CreateTeamRequest();
+        firstRequest.setName("Lagos United");
+
+        CreateTeamRequest secondRequest = new CreateTeamRequest();
+        secondRequest.setName("Abuja City");
+
+        teamService.createTeam(firstRequest);
+        teamService.createTeam(secondRequest);
+
+        List<TeamResponse> teams = teamService.getAllTeams();
+
+        assertNotNull(teams);
+        assertEquals(2, teams.size());
     }
 }
