@@ -1,0 +1,42 @@
+package dev.lawrencejohn.footballmanagement.services;
+
+import dev.lawrencejohn.footballmanagement.data.models.Team;
+import dev.lawrencejohn.footballmanagement.data.repositories.TeamRepository;
+import dev.lawrencejohn.footballmanagement.dtos.requests.CreateTeamRequest;
+import dev.lawrencejohn.footballmanagement.dtos.responses.TeamResponse;
+import dev.lawrencejohn.footballmanagement.exceptions.InvalidTeamDataException;
+import dev.lawrencejohn.footballmanagement.exceptions.TeamAlreadyExistsException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class TeamServiceImpl implements TeamService {
+
+    @Autowired
+    private TeamRepository teamRepository;
+
+    @Override
+    public TeamResponse createTeam(CreateTeamRequest request) {
+        if(request.getName() == null || request.getName().isBlank()) {
+            throw new InvalidTeamDataException("Team name is required");
+        }
+
+        String name = request.getName().trim();
+
+        if(teamRepository.existsByName(name)) {
+            throw new TeamAlreadyExistsException(name);
+        }
+
+        Team team = new Team();
+        team.setName(name);
+        team.setDescription(request.getDescription());
+
+        Team savedTeam = teamRepository.save(team);
+
+        TeamResponse response = new TeamResponse();
+        response.setId(savedTeam.getId());
+        response.setName(savedTeam.getName());
+        response.setDescription(savedTeam.getDescription());
+        return response;
+    }
+}

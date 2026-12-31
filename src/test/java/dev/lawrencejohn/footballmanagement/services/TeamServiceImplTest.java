@@ -1,0 +1,43 @@
+package dev.lawrencejohn.footballmanagement.services;
+
+import dev.lawrencejohn.footballmanagement.data.repositories.TeamRepository;
+import dev.lawrencejohn.footballmanagement.dtos.requests.CreateTeamRequest;
+import dev.lawrencejohn.footballmanagement.dtos.responses.TeamResponse;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+class TeamServiceImplTest {
+
+    @Autowired
+    private TeamService teamService;
+
+    @Autowired
+    private TeamRepository teamRepository;
+
+    @BeforeEach
+    public void setUp() {
+        teamRepository.deleteAll();
+    }
+
+    @Test
+    public void testThatCreateTeamSuccessfullyCreatesTeam() {
+        assertEquals(0, teamRepository.count());
+
+        CreateTeamRequest request = new CreateTeamRequest();
+        request.setName("Lagos United");
+        request.setDescription("A local football team");
+
+        TeamResponse savedTeam = teamService.createTeam(request);
+
+        assertNotNull(savedTeam.getId());
+        assertEquals(request.getName(), savedTeam.getName());
+        assertEquals(request.getDescription(), savedTeam.getDescription());
+        assertTrue(teamRepository.existsById(savedTeam.getId()));
+        assertEquals(1, teamRepository.count());
+    }
+}
