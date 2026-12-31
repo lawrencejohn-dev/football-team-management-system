@@ -177,4 +177,27 @@ class TeamServiceImplTest {
         assertNotNull(teams);
         assertEquals(2, teams.size());
     }
+
+    @Test
+    public void testThatGetAllTeamsReturnsEmptyList() {
+
+        List<TeamResponse> teams = teamService.getAllTeams();
+
+        assertNotNull(teams);
+        assertTrue(teams.isEmpty());
+    }
+
+    @Test
+    public void testThatGetAllTeamsReturnsOneTeam() {
+
+        CreateTeamRequest request = new CreateTeamRequest();
+        request.setName("Lagos United");
+
+        teamService.createTeam(request);
+
+        List<TeamResponse> teams = teamService.getAllTeams();
+
+        assertEquals(1, teams.size());
+        assertEquals("Lagos United", teams.get(0).getName());
+    }
 }
