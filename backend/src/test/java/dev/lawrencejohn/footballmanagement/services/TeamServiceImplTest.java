@@ -114,4 +114,9 @@ class TeamServiceImplTest {
     public void testThatGetTeamByIdWithUnknownIdThrowsException() {
         assertThrows(TeamNotFoundException.class, () -> teamService.getTeamById("unknown-team-id"));
     }
+
+    @Test
+    public void testThatGetTeamByIdWithNullIdThrowsException() {
+        assertThrows(InvalidTeamDataException.class, () -> teamService.getTeamById(null));
+    }
 }
