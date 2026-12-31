@@ -153,5 +153,6 @@ class TeamServiceImplTest {
         assertEquals(secondTeam.getId(), foundTeam.getId());
         assertEquals("Abuja City", foundTeam.getName());
         assertNotEquals(firstTeam.getId(), foundTeam.getId());
+        assertEquals(2, teamRepository.count());
     }
 }
