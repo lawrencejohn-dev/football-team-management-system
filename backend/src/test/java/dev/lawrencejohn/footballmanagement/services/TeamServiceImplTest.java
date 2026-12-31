@@ -3,6 +3,7 @@ package dev.lawrencejohn.footballmanagement.services;
 import dev.lawrencejohn.footballmanagement.data.repositories.TeamRepository;
 import dev.lawrencejohn.footballmanagement.dtos.requests.CreateTeamRequest;
 import dev.lawrencejohn.footballmanagement.dtos.responses.TeamResponse;
+import dev.lawrencejohn.footballmanagement.exceptions.InvalidTeamDataException;
 import dev.lawrencejohn.footballmanagement.exceptions.TeamAlreadyExistsException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -54,4 +55,29 @@ class TeamServiceImplTest {
         assertThrows(TeamAlreadyExistsException.class, ()-> teamService.createTeam(request));
         assertEquals(1, teamRepository.count());
     }
+
+    @Test
+    public void testThatCreateTeamWithNullNameThrowsException() {
+        assertEquals(0, teamRepository.count());
+
+        CreateTeamRequest request = new CreateTeamRequest();
+        request.setName(null);
+        request.setDescription("A local football team");
+
+        assertThrows(InvalidTeamDataException.class, ()-> teamService.createTeam(request));
+        assertEquals(0, teamRepository.count());
+    }
+
+    @Test
+    public void testThatCreateTeamWithEmptyNameThrowsException() {
+        assertEquals(0, teamRepository.count());
+
+        CreateTeamRequest request = new CreateTeamRequest();
+        request.setName("");
+        request.setDescription("A local football team");
+
+        assertThrows(InvalidTeamDataException.class, ()-> teamService.createTeam(request));
+        assertEquals(0, teamRepository.count());
+    }
+
 }
