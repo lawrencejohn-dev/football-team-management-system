@@ -5,6 +5,7 @@ import dev.lawrencejohn.footballmanagement.dtos.requests.CreateTeamRequest;
 import dev.lawrencejohn.footballmanagement.dtos.responses.TeamResponse;
 import dev.lawrencejohn.footballmanagement.exceptions.InvalidTeamDataException;
 import dev.lawrencejohn.footballmanagement.exceptions.TeamAlreadyExistsException;
+import dev.lawrencejohn.footballmanagement.exceptions.TeamNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -107,5 +108,10 @@ class TeamServiceImplTest {
         assertEquals(savedTeam.getId(), foundTeam.getId());
         assertEquals(savedTeam.getName(), foundTeam.getName());
         assertEquals(savedTeam.getDescription(), foundTeam.getDescription());
+    }
+
+    @Test
+    public void testThatGetTeamByIdWithUnknownIdThrowsException() {
+        assertThrows(TeamNotFoundException.class, () -> teamService.getTeamById("unknown-team-id"));
     }
 }
