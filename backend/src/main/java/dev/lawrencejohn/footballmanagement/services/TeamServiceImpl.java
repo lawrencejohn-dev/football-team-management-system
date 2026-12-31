@@ -6,8 +6,11 @@ import dev.lawrencejohn.footballmanagement.dtos.requests.CreateTeamRequest;
 import dev.lawrencejohn.footballmanagement.dtos.responses.TeamResponse;
 import dev.lawrencejohn.footballmanagement.exceptions.InvalidTeamDataException;
 import dev.lawrencejohn.footballmanagement.exceptions.TeamAlreadyExistsException;
+import dev.lawrencejohn.footballmanagement.exceptions.TeamNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class TeamServiceImpl implements TeamService {
@@ -42,6 +45,12 @@ public class TeamServiceImpl implements TeamService {
 
     @Override
     public TeamResponse getTeamById(String id) {
-        return null;
+        Optional<Team> optionalTeam = teamRepository.findById(id);
+
+        if(optionalTeam.isEmpty()) {
+            throw new TeamNotFoundException(id);
+        }
+
+        Team team = optionalTeam.get();
     }
 }
