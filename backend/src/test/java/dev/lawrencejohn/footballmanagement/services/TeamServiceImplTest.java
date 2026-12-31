@@ -121,6 +121,7 @@ class TeamServiceImplTest {
     @Test
     public void testThatGetTeamByIdWithNullIdThrowsException() {
         assertThrows(InvalidTeamDataException.class, () -> teamService.getTeamById(null));
+        assertEquals(0, teamRepository.count());
     }
 
     @Test
