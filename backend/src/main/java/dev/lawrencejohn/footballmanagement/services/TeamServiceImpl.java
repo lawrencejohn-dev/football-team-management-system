@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+import static dev.lawrencejohn.footballmanagement.utils.TeamMapper.toResponse;
+
 @Service
 public class TeamServiceImpl implements TeamService {
 
@@ -36,11 +38,7 @@ public class TeamServiceImpl implements TeamService {
 
         Team savedTeam = teamRepository.save(team);
 
-        TeamResponse response = new TeamResponse();
-        response.setId(savedTeam.getId());
-        response.setName(savedTeam.getName());
-        response.setDescription(savedTeam.getDescription());
-        return response;
+        return toResponse(savedTeam);
     }
 
     @Override
