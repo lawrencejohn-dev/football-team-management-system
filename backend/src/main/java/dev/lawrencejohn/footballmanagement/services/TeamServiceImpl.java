@@ -43,6 +43,10 @@ public class TeamServiceImpl implements TeamService {
 
     @Override
     public TeamResponse getTeamById(String id) {
+        if(id == null || id.isBlank()) {
+            throw new InvalidTeamDataException("Team ID is required");
+        }
+
         Optional<Team> optionalTeam = teamRepository.findById(id);
 
         if(optionalTeam.isEmpty()) {
